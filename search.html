@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEAN Countries - Gallery</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+ body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Serif Display', serif;
+  background-color: #f0f0e8;
+  color: #2e2e2e;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+ }
+
+ .navbar-custom {
+  background: linear-gradient(90deg, #f8f8f3 0%, #e6e6d8 100%);
+  border-bottom: 1.5px solid #e0e0e0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  font-family: 'Cormorant Garamond', serif;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+ }
+
+ .navbar-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1a1a1a !important;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+ }
+
+ .navbar-brand .flag {
+  font-size: 1.2em;
+ }
+
+ .navbar-nav .nav-link {
+  color: #2e2e2e !important;
+  font-size: 1.1em;
+  font-weight: 500;
+  margin-right: 1.2em;
+  transition: color 0.18s;
+ }
+ .navbar-nav .nav-link:hover {
+  color: #4b4b4b !important;
+ }
+
+ .asean-search-navbar {
+  min-width: 220px;
+  max-width: 320px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  font-size: 1.05em;
+  color: #333;
+  box-shadow: none;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Noto Serif Display', serif;
+  background: #fff;
+ }
+ .asean-search-navbar:focus {
+  border-color: #555;
+  box-shadow: 0 0 5px rgba(0,0,0,0.08);
+ }
+ .asean-search-navbar::placeholder {
+  color: #999;
+  font-style: italic;
+ }
+
+ .main-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  flex-grow: 1;
+ }
+
+ .page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3em;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+ }
+
+ .asean-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 30px;
+  margin-bottom: 30px;
+ }
+
+ .country-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 30px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f8f8f3;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+  min-height: 140px;
+  height: 100%;
+  gap: 10px;
+ }
+
+ .country-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+  border-color: #bdbdbd;
+  background-color: #f3f3eb;
+ }
+
+ .country-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6em;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+  letter-spacing: 0.03em;
+  text-align: left;
+ }
+
+ .country-capital {
+  font-family: 'Noto Serif Display', serif;
+  font-size: 1.05em;
+  color: #555;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+ }
+
+ .no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #777;
+  font-size: 1.2em;
+  border: 1px dashed #ccc;
+  background-color: #fcfcfc;
+  border-radius: 4px;
+  font-family: 'Noto Serif Display', serif;
+ }
+
+ @media (max-width: 1100px) {
+  .asean-grid {
+   grid-template-columns: repeat(3, 1fr);
+  }
+ }
+ @media (max-width: 800px) {
+  .asean-grid {
+   grid-template-columns: repeat(2, 1fr);
+  }
+ }
+ @media (max-width: 600px) {
+  .asean-grid {
+   grid-template-columns: 1fr;
+   gap: 20px;
+  }
+  .main-container {
+   margin: 20px;
+   padding: 15px;
+  }
+  .page-title {
+   font-size: 2em;
+   margin-bottom: 20px;
+  }
+  .country-card {
+   min-height: 100px;
+   padding: 16px 8px;
+  }
+  .navbar-brand {
+   font-size: 1.3em;
+  }
+  .asean-search-navbar {
+   min-width: 120px;
+   font-size: 0.98em;
+   padding: 7px 10px;
+  }
+ }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <span class="flag" aria-label="ASEAN">🌏</span>
+      ASEAN Gallery
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="navbar-nav me-3 mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <!-- Example nav links, can be extended -->
+        <li class="nav-item">
+          <a class="nav-link" href="https://asean.org/" target="_blank" rel="noopener">ASEAN.org</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search" autocomplete="off" onsubmit="return false;">
+        <input class="asean-search-navbar" type="search" id="searchBox" placeholder="🔍 Search for a country..." aria-label="Search">
+      </form>
+    </div>
+  </div>
+</nav>
+<div class="main-container">
+ <h1 class="page-title">ASEAN Countries Gallery</h1>
+ <div class="asean-grid" id="countryGrid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+ // ASEAN countries data
+ const countries = [
+  { name: "Brunei", capital: "Bandar Seri Begawan" },
+  { name: "Cambodia", capital: "Phnom Penh" },
+  { name: "Indonesia", capital: "Jakarta" },
+  { name: "Laos", capital: "Vientiane" },
+  { name: "Malaysia", capital: "Kuala Lumpur" },
+  { name: "Myanmar", capital: "Naypyidaw" },
+  { name: "Philippines", capital: "Manila" },
+  { name: "Singapore", capital: "Singapore" },
+  { name: "Thailand", capital: "Bangkok" },
+  { name: "Vietnam", capital: "Hanoi" }
+ ];
+
+ const countryGrid = document.getElementById('countryGrid');
+ const searchBox = document.getElementById('searchBox');
+
+ function renderCountries(filter = "") {
+  countryGrid.innerHTML = "";
+  const filterText = filter.trim().toLowerCase();
+  const filtered = countries.filter(c =>
+   c.name.toLowerCase().includes(filterText) ||
+   c.capital.toLowerCase().includes(filterText)
+  );
+  if (filtered.length === 0) {
+   countryGrid.innerHTML = `<div class="no-results">🔍 No countries found matching "${filter.replace(/</g, "&lt;").replace(/>/g, "&gt;")}"</div>`;
+   return;
+  }
+  filtered.forEach(country => {
+   const card = document.createElement('div');
+   card.className = "country-card";
+   card.innerHTML = `
+    <div class="country-name">${country.name}</div>
+    <div class="country-capital">📍 ${country.capital}</div>
+   `;
+   countryGrid.appendChild(card);
+  });
+ }
+
+ // Initial render
+ renderCountries();
+
+ // Search filter
+ searchBox.addEventListener('input', function() {
+  renderCountries(this.value);
+ });
+</script>
+</body>
+</html>
